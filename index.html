@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Versión Pro · Defensa EV2 · Inbound III</title>
+
+<!--
+  ============================================================
+   PRESENTACION DEFENSA ORAL EV2 - INBOUND MARKETING III
+   DuocUC - 07/05/2026
+   Equipo: Alejandro Garcia, Andrea Flores, Jelanny Vera
+
+   COMO USAR:
+   - F11 (o tecla "f") para pantalla completa.
+   - Scroll con rueda, flechas arriba/abajo, espacio o PageDown
+     para navegar entre secciones.
+   - Cada seccion ocupa 100vh con scroll-snap.
+   - Tecla "Escape" para salir de fullscreen.
+
+   ESTADO Y TODOs OPCIONALES:
+   - Nombre del podcast: Versión Pro (definitivo).
+   - Equipo en footer: Alejandro · Andrea · Jelanny.
+   - Sin handles de redes (decisión de equipo: redes por anunciar al lanzamiento).
+
+   PENDIENTES OPCIONALES (mejoran si los hacen, no rompen si no):
+   1. FOTO DEL EQUIPO en #cover: hoy hay 3 SVG silueta. Sugerencia:
+      subir foto real a github.com/<usuario>/podcast-assets y referenciar
+      via raw.githubusercontent.com/<usuario>/podcast-assets/main/equipo.jpg.
+   2. LOGO/COVER ART: el simbolo top-left es SVG placeholder. Generar
+      cover oficial con Midjourney + Ideogram (prompts en el informe Anexo A).
+   3. FONDO UNSPLASH en #cover: hoy fondo navy plano. URLs sugeridas en
+      .claude/disenador/podcast-presentacion/decisiones.md.
+  ============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" />
+
+<style>
+:root {
+  --primary: #00E676;
+  --primary-soft: #69F0AE;
+  --accent: #FFFFFF;
+  --bg: #000000;
+  --bg-deep: #000000;
+  --bg-elev: #0E0E0E;
+  --cream: #F5F5F5;
+  --white: #FFFFFF;
+  --muted: #888888;
+  --line: rgba(255, 255, 255, 0.10);
+  --display: 'Space Grotesk', system-ui, sans-serif;
+  --body: 'Inter', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--body);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+body {
+  cursor: none;
+}
+
+a, button { cursor: none; color: inherit; text-decoration: none; }
+@media (max-width: 900px) {
+  body, a, button { cursor: auto; }
+  .cursor, .cursor-dot { display: none !important; }
+}
+
+/* ==================== CURSOR CUSTOM ==================== */
+.cursor {
+  position: fixed;
+  top: 0; left: 0;
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--primary-soft);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width .25s ease, height .25s ease, border-color .25s ease, background .25s ease;
+  mix-blend-mode: difference;
+  background: rgba(0, 230, 118, 0.06);
+}
+.cursor.hover {
+  width: 64px; height: 64px;
+  border-color: var(--accent);
+  background: rgba(0, 230, 118, 0.12);
+}
+.cursor-dot {
+  position: fixed;
+  width: 4px; height: 4px;
+  background: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+}
+
+/* ==================== LOADING SCREEN ==================== */
+.loader {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-deep);
+  z-index: 9000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  font-family: var(--display);
+  transition: opacity .9s ease, visibility .9s ease;
+}
+.loader.done {
+  opacity: 0;
+  visibility: hidden;
+}
+.loader__brand {
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+.loader__msg {
+  font-size: clamp(1.6rem, 3.6vw, 3.4rem);
+  font-weight: 600;
+  color: var(--cream);
+  letter-spacing: -0.02em;
+  height: 1.2em;
+  display: flex;
+  align-items: center;
+}
+.loader__msg::after {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 1em;
+  background: var(--accent);
+  margin-left: 12px;
+  animation: blink 0.8s steps(2) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.loader__bar {
+  width: min(420px, 80vw);
+  height: 2px;
+  background: rgba(255,255,255,0.08);
+  position: relative;
+  overflow: hidden;
+}
+.loader__bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  animation: fill 2.6s cubic-bezier(.6,.05,.3,1) forwards;
+}
+@keyframes fill { to { width: 100%; } }
+.loader__pct {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ==================== PROGRESS BAR + DOTS ==================== */
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  z-index: 800;
+  transition: width .15s linear;
+}
+.dot-nav {
+  position: fixed;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 700;
+}
+.dot-nav button {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: transparent;
+  padding: 0;
+  position: relative;
+  transition: all .25s ease;
+}
+.dot-nav button::after {
+  content: attr(data-label);
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .25s ease;
+  pointer-events: none;
+}
+.dot-nav button:hover::after { opacity: 1; }
+.dot-nav button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  width: 24px;
+  border-radius: 6px;
+}
+
+/* ==================== HEADER ==================== */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px 0;
+  z-index: 600;
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  pointer-events: none;
+  margin-top: 6px;
+}
+.topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cream);
+  font-weight: 600;
+}
+.topbar__brand-mark {
+  width: 14px; height: 14px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 12px var(--accent);
+}
+.topbar__count {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.topbar__count strong {
+  color: var(--cream);
+  font-weight: 600;
+  font-feature-settings: "tnum";
+}
+
+/* ==================== SECTIONS BASE ==================== */
+main {
+  scroll-snap-type: y mandatory;
+}
+section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  padding: 96px 64px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+@media (max-width: 900px) {
+  section { padding: 80px 24px 32px; }
+}
+
+.eyebrow {
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.eyebrow::before {
+  content: "";
+  width: 32px; height: 1px;
+  background: var(--accent);
+  display: inline-block;
+}
+
+h1, h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+}
+h1 { font-size: clamp(3rem, 9vw, 9.5rem); }
+h2 { font-size: clamp(2.4rem, 6.5vw, 6rem); }
+h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+p { font-size: clamp(1rem, 1.15vw, 1.15rem); line-height: 1.55; color: rgba(245,241,232,0.78); }
+
+.section-num {
+  position: absolute;
+  top: 96px;
+  right: 64px;
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.accent-text { color: var(--accent); }
+.violet-text { color: var(--primary-soft); }
+em { font-style: italic; color: var(--primary-soft); font-family: var(--display); font-weight: 500; }
+
+/* Reveal (IntersectionObserver) */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal.delay-1 { transition-delay: .1s; }
+.reveal.delay-2 { transition-delay: .22s; }
+.reveal.delay-3 { transition-delay: .34s; }
+.reveal.delay-4 { transition-delay: .46s; }
+.reveal.delay-5 { transition-delay: .58s; }
+
+/* ==================== COVER ==================== */
+#cover {
+  background:
+    radial-gradient(60% 80% at 80% 30%, rgba(0, 230, 118, 0.28), transparent 70%),
+    radial-gradient(40% 60% at 10% 90%, rgba(0, 230, 118, 0.10), transparent 70%),
+    var(--bg-deep);
+  padding: 120px 64px 120px;
+}
+.cover__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 48px;
+  align-items: center;
+  max-width: 1680px;
+  width: 100%;
+  margin: 0 auto;
+}
+@media (max-width: 1100px) { .cover__grid { grid-template-columns: 1fr; } }
+
+.cover__title {
+  font-size: clamp(3.2rem, 11vw, 11rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+.cover__title em {
+  color: var(--primary-soft);
+  font-weight: 700;
+}
+.cover__title .ph {
+  color: var(--accent);
+  font-style: normal;
+  font-family: var(--display);
+  font-weight: 700;
+  display: inline-block;
+}
+.cover__tagline {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.6vw, 1.6rem);
+  color: var(--cream);
+  margin-top: 28px;
+  max-width: 720px;
+  line-height: 1.3;
+}
+.cover__tagline span {
+  background: linear-gradient(90deg, transparent, transparent);
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 2px;
+}
+.cover__meta {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 36px 56px;
+  font-family: var(--display);
+}
+.cover__meta dt {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.cover__meta dd {
+  font-size: 1rem;
+  color: var(--cream);
+  font-weight: 500;
+}
+
+/* equipo "foto" placeholder */
+.team {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: flex-end;
+}
+.team__photos {
+  display: flex;
+  gap: -12px;
+}
+.team__avatar {
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-deep);
+  background: linear-gradient(135deg, var(--primary), var(--bg-elev));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -22px;
+  position: relative;
+  transition: transform .35s ease;
+}
+.team__avatar:first-child { margin-left: 0; }
+.team__avatar:nth-child(2) { background: linear-gradient(135deg, var(--accent), var(--primary)); }
+.team__avatar:nth-child(3) { background: linear-gradient(135deg, var(--primary-soft), var(--bg-elev)); }
+.team__avatar:hover {
+  transform: translateY(-6px) scale(1.06);
+  z-index: 5;
+}
+.team__avatar svg { width: 56px; height: 56px; opacity: 0.92; }
+
+.team__names {
+  font-family: var(--display);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cream);
+  font-weight: 500;
+  text-align: right;
+  line-height: 1.7;
+}
+.team__names span {
+  display: block;
+}
+.team__role {
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 0.25em;
+}
+
+.cover__scroll {
+  position: absolute;
+  bottom: 48px;
+  left: 64px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cover__scroll svg { animation: scrollNudge 1.6s ease-in-out infinite; }
+@keyframes scrollNudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* MARQUEE */
+.marquee {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  height: 64px;
+  display: flex;
+  align-items: center;
+  background: var(--bg-deep);
+}
+.marquee__track {
+  display: flex;
+  gap: 56px;
+  font-family: var(--display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--cream);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  animation: marquee 40s linear infinite;
+  padding-left: 56px;
+}
+.marquee__track span:nth-child(odd) { color: var(--primary-soft); }
+.marquee__track .dot { color: var(--accent); font-size: 1.6rem; }
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ==================== SECTION 2 - NEGOCIO ==================== */
+#negocio {
+  background:
+    radial-gradient(50% 70% at 100% 20%, rgba(0, 230, 118, 0.16), transparent 70%),
+    var(--bg);
+}
+.section-title {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 56px;
+  max-width: 1680px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+.phases {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  max-width: 1680px;
+  width: 100%;
+  margin: 0 auto;
+}
+@media (max-width: 1100px) {
+  .phases { grid-template-columns: repeat(2, 1fr); }
+}
+.phase-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 28px 26px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s ease, box-shadow .35s ease;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+}
+.phase-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--primary);
+  box-shadow: 0 24px 60px rgba(0, 230, 118, 0.18);
+}
+.phase-card__num {
+  font-family: var(--display);
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--primary);
+  letter-spacing: -0.04em;
+}
+.phase-card:nth-child(4) .phase-card__num { color: var(--accent); }
+.phase-card__when {
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 12px;
+}
+.phase-card h3 { margin-top: 6px; color: var(--cream); }
+.phase-card p { font-size: 0.92rem; margin-top: auto; color: rgba(245,241,232,0.65); }
+
+.business-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-top: 36px;
+  max-width: max-content;
+}
+
+/* ==================== SECTION 3 - NECESIDAD ==================== */
+#necesidad {
+  background:
+    radial-gradient(50% 70% at 0% 100%, rgba(0, 230, 118, 0.06), transparent 70%),
+    var(--bg);
+}
+.necesidad__hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+  max-width: 1680px;
+  width: 100%;
+  margin: 0 auto;
+}
+@media (max-width: 1100px) { .necesidad__hero { grid-template-columns: 1fr; gap: 32px; } }
+
+.big-number {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(8rem, 22vw, 22rem);
+  line-height: 0.85;
+  color: var(--accent);
+  letter-spacing: -0.07em;
+  text-shadow: 0 0 60px rgba(0, 230, 118, 0.15);
+}
+.big-number sup {
+  font-size: 0.35em;
+  vertical-align: top;
+  color: var(--cream);
+  margin-left: 6px;
+}
+.necesidad__copy h2 { margin-bottom: 24px; }
+.necesidad__copy h2 em {
+  background: linear-gradient(180deg, transparent 60%, rgba(0, 230, 118, 0.45) 60%);
+  font-style: normal;
+  color: var(--cream);
+  font-family: var(--display);
+}
+.necesidad__copy p { font-size: 1.15rem; margin-bottom: 12px; }
+.necesidad__source {
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 18px;
+}
+
+.tools-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+.tool-chip {
+  border: 1px solid var(--line);
+  padding: 7px 13px;
+  border-radius: 4px;
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cream);
+  letter-spacing: 0.02em;
+  transition: all .25s ease;
+}
+.tool-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary-soft);
+  transform: translateY(-2px);
+}
+.tool-chip.hot {
+  background: var(--accent);
+  color: var(--bg-deep);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+/* ==================== SECTION 4 - PUBLICO ==================== */
+#publico {
+  background: var(--bg);
+  padding-bottom: 32px;
+}
+.persona-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  max-width: 1680px;
+  width: 100%;
+  margin: 0 auto;
+}
+@media (max-width: 1100px) {
+  .persona-grid { grid-template-columns: repeat(2, 1fr); }
+  .persona-grid .persona:nth-child(5) { grid-column: span 2; }
+}
+.persona {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 22px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 320px;
+  transition: all .35s ease;
+  position: relative;
+  overflow: hidden;
+}
+.persona::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 60%, rgba(0, 230, 118, 0.08) 100%);
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
+.persona:hover { transform: translateY(-8px); border-color: var(--primary); }
+.persona:hover::before { opacity: 1; }
+.persona__icon {
+  font-size: 28px;
+  margin-bottom: 4px;
+}
+.persona__name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--cream);
+  letter-spacing: -0.02em;
+}
+.persona__role {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: var(--display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.persona__pain {
+  font-size: 0.85rem;
+  color: rgba(245,241,232,0.7);
+  line-height: 1.5;
+  flex: 1;
+}
+.persona__discover {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+.publico__intro {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 32px;
+  margin-bottom: 36px;
+  max-width: 1680px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  align-items: end;
+}
+@media (max-width: 1100px) { .publico__intro { grid-template-columns: 1fr; } }
+.publico__stats {
+  display: flex;
+  gap: 24px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.publico__stat {
+  font-family: var(--display);
+}
+.publico__stat strong {
+  display: block;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1;
+}
+.publico__stat strong.violet { color: var(--primary-soft); }
+.publico__stat strong.accent { color: var(--accent); }
+.publico__stat span {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* ==================== SECTION 5 - ESTRUCTURA ==================== */
+#estructura {
+  background:
+    radial-gradient(40% 60% at 100% 100%, rgba(0, 230, 118, 0.12), transparent 70%),
+    var(--bg);
+}
+.estructura__layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.6fr;
+  gap: 48px;
+  max-width: 1680px;
+  width: 100%;
+  margin: 0 auto;
+  align-items: start;
+}
+@media (max-width: 1100px) { .estructura__layout { grid-template-columns: 1fr; } }
+.formato-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 32px;
+}
+.formato-card h3 { margin-bottom: 6px; }
+.formato-card p { font-size: 0.95rem; margin-bottom: 18px; }
+.formato-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+.formato-stats div strong {
+  font-family: var(--display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  display: block;
+  letter-spacing: -0.02em;
+}
+.formato-stats div span {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-family: var(--display);
+}
+
+.timeline-list { list-style: none; }
+.timeline-list li {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding-left .25s ease, background .25s ease;
+}
+.timeline-list li:hover {
+  padding-left: 12px;
+  background: rgba(0, 230, 118, 0.04);
+}
+.timeline-list li:last-child { border-bottom: none; }
+.timeline-list .min {
+  font-family: var(--display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  font-feature-settings: "tnum";
+  white-space: nowrap;
+}
+.timeline-list .seg strong {
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--cream);
+  font-size: 0.95rem;
+  display: block;
+  margin-bottom: 2px;
+}
+.timeline-list .seg p {
+  font-size: 0.85rem;
+  color: rgba(245,241,232,0.6);
+  margin: 0;
+}
+
+/* ==================== SECTION 6 - TECNICA ==================== */
+#tecnica {
+  background: var(--bg);
+}
+.tecnica__grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  max-width: 1680px;
+  width: 100%;
+  margin: 0 auto;
+}
+@media (max-width: 1100px) { .tecnica__grid { grid-template-columns: 1fr; } }
+
+.equipo-list {
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.equipo-list li {
+  display: grid;
+  grid-template-columns: 36px 1fr 1fr 100px;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+  font-family: var(--display);
+  transition: background .25s ease;
+}
+.equipo-list li:hover { background: rgba(0, 230, 118, 0.04); }
+.equipo-list .num {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+.equipo-list .item { font-weight: 500; color: var(--cream); }
+.equipo-list .qty { color: var(--muted); font-size: 0.9rem; }
+.equipo-list .price {
+  text-align: right;
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-feature-settings: "tnum";
+}
+
+.budget-callout {
+  background: linear-gradient(135deg, rgba(0, 230, 118, 0.18), rgba(11, 14, 42, 0.8));
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  padding: 32px;
+  margin-top: 24px;
+}
+.budget-callout strong {
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  display: block;
+  font-weight: 700;
+  color: var(--cream);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.budget-callout strong .currency {
+  font-size: 0.4em;
+  vertical-align: top;
+  color: var(--accent);
+  margin-right: 8px;
+}
+.budget-callout span {
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-top: 8px;
+}
+
+.software-stack {
+  margin-top: 32px;
+}
+.software-stack h3 { margin-bottom: 16px; }
+.software-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.sw-pill {
+  border: 1px solid var(--line);
+  padding: 14px 16px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: all .25s ease;
+}
+.sw-pill:hover {
+  border-color: var(--accent);
+  background: rgba(0, 230, 118, 0.04);
+}
+.sw-pill strong {
+  font-family: var(--display);
+  font-size: 0.95rem;
+  color: var(--cream);
+  font-weight: 600;
+}
+.sw-pill span {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-family: var(--display);
+}
+.sw-pill .free {
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  font-size: 10px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* ==================== SECTION 7 - GUION ==================== */
+#guion {
+  background:
+    radial-gradient(40% 80% at 0% 50%, rgba(0, 230, 118, 0.05), transparent 70%),
+    var(--bg);
+}
+.guion__title em {
+  font-style: normal;
+  background: linear-gradient(180deg, transparent 60%, rgba(0, 230, 118, 0.55) 60%);
+  color: var(--cream);
+  padding: 0 4px;
+  font-family: var(--display);
+  font-weight: 700;
+}
+.guion-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.4fr;
+  gap: 48px;
+  max-width: 1680px;
+  width: 100%;
+  margin: 0 auto;
+}
+@media (max-width: 1100px) { .guion-grid { grid-template-columns: 1fr; } }
+
+.cold-open {
+  background: var(--bg-deep);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 28px;
+  position: relative;
+}
+.cold-open__tag {
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.cold-open p {
+  font-family: var(--display);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+.cold-open p:last-child { color: var(--primary-soft); font-weight: 500; }
+.cold-open .speaker {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 8px;
+}
+
+.moment-list { list-style: none; counter-reset: moment; }
+.moment-list li {
+  counter-increment: moment;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 24px;
+  transition: padding-left .25s ease;
+}
+.moment-list li:hover { padding-left: 12px; }
+.moment-list li::before {
+  content: "0" counter(moment);
+  font-family: var(--display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+.moment-list h3 { font-size: 1.15rem; color: var(--cream); margin-bottom: 4px; }
+.moment-list p { font-size: 0.9rem; color: rgba(245,241,232,0.65); }
+
+/* ==================== SECTION 8 - CANALES ==================== */
+#canales {
+  background: var(--bg);
+}
+.canales-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  max-width: 1680px;
+  width: 100%;
+  margin: 0 auto;
+}
+@media (max-width: 1100px) { .canales-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.canal-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 22px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all .35s ease;
+  min-height: 200px;
+}
+.canal-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--primary);
+  box-shadow: 0 18px 50px rgba(0, 230, 118, 0.14);
+}
+.canal-card__icon {
+  width: 32px; height: 32px;
+  color: var(--accent);
+}
+.canal-card h3 {
+  font-size: 1.1rem;
+  font-family: var(--display);
+  color: var(--cream);
+  font-weight: 600;
+}
+.canal-card .role {
+  font-size: 11px;
+  font-family: var(--display);
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.canal-card p {
+  font-size: 0.85rem;
+  color: rgba(245,241,232,0.68);
+  margin-top: auto;
+}
+.canal-card .cost {
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.derivado-strip {
+  margin-top: 36px;
+  background: var(--bg-deep);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  max-width: 1680px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+.derivado-strip h3 {
+  font-size: 1rem;
+  color: var(--cream);
+  letter-spacing: 0.02em;
+  margin: 0;
+  white-space: nowrap;
+}
+.derivado-strip span {
+  font-family: var(--display);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.derivado-strip strong { color: var(--accent); font-weight: 600; }
+
+/* ==================== SECTION 9 - RESULTADOS ==================== */
+#resultados {
+  background:
+    radial-gradient(40% 60% at 100% 0%, rgba(0, 230, 118, 0.05), transparent 70%),
+    var(--bg);
+}
+.kpi-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: var(--display);
+  margin-top: 24px;
+  max-width: 1680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.kpi-table thead th {
+  text-align: left;
+  padding: 14px 12px;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+}
+.kpi-table tbody td {
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+  color: var(--cream);
+  font-weight: 500;
+  font-feature-settings: "tnum";
+  transition: background .25s ease;
+}
+.kpi-table tbody tr:hover td { background: rgba(0, 230, 118, 0.04); }
+.kpi-table tbody td:first-child {
+  color: var(--cream);
+  font-weight: 600;
+  font-family: var(--body);
+  font-size: 0.9rem;
+  letter-spacing: -0.01em;
+}
+.kpi-table tbody td.peak {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.benchmark-strip {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  max-width: 1680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (max-width: 1100px) { .benchmark-strip { grid-template-columns: repeat(2, 1fr); } }
+.bench {
+  border: 1px solid var(--line);
+  padding: 16px 18px;
+  border-radius: 4px;
+  font-family: var(--display);
+  text-align: left;
+  transition: all .25s ease;
+}
+.bench:hover { border-color: var(--accent); }
+.bench strong {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--cream);
+  letter-spacing: -0.02em;
+  font-feature-settings: "tnum";
+}
+.bench span {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-top: 4px;
+  display: block;
+}
+.bench.highlight { background: var(--accent); border-color: var(--accent); }
+.bench.highlight strong, .bench.highlight span { color: var(--bg-deep); }
+
+/* ==================== SECTION 10 - CIERRE ==================== */
+#cierre {
+  background:
+    radial-gradient(60% 80% at 50% 50%, rgba(0, 230, 118, 0.22), transparent 70%),
+    var(--bg-deep);
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+.cierre__quote {
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 5vw, 5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.cierre__quote em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 600;
+}
+.cierre__quote strong {
+  font-weight: 700;
+  color: var(--primary-soft);
+}
+.cierre__small {
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+.cierre__team {
+  margin-top: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+.cierre__team-names {
+  font-family: var(--display);
+  font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+}
+.cierre__team-names span { color: var(--primary-soft); margin: 0 18px; }
+.cierre__contact {
+  display: flex;
+  gap: 32px;
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.cierre__contact strong {
+  color: var(--cream);
+  font-weight: 500;
+  margin-left: 8px;
+}
+.cierre__qa {
+  margin-top: 64px;
+  font-family: var(--display);
+  font-size: 9rem;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  color: var(--accent);
+  line-height: 0.8;
+  text-shadow: 0 0 60px rgba(0, 230, 118, 0.18);
+}
+@media (max-width: 900px) { .cierre__qa { font-size: 5rem; } }
+
+/* Selección */
+::selection { background: var(--accent); color: var(--bg-deep); }
+
+/* Hide scrollbar (presentación limpia) */
+::-webkit-scrollbar { width: 0; height: 0; }
+
+/* keyboard-help */
+.kb-help {
+  position: fixed;
+  bottom: 18px;
+  right: 28px;
+  font-family: var(--display);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  z-index: 700;
+  display: flex;
+  gap: 14px;
+  pointer-events: none;
+}
+.kb-help kbd {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  padding: 3px 7px;
+  border-radius: 3px;
+  color: var(--cream);
+  font-family: var(--display);
+  margin-right: 4px;
+  font-size: 9px;
+}
+
+/* Skip link a11y */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  background: var(--accent);
+  color: var(--bg-deep);
+  padding: 8px 14px;
+  font-family: var(--display);
+  font-weight: 600;
+  z-index: 9999;
+}
+.skip-link:focus { top: 8px; }
+</style>
+</head>
+
+<body>
+
+<!-- Skip link para accesibilidad -->
+<a href="#cover" class="skip-link">Saltar al contenido</a>
+
+<!-- ============ CURSOR CUSTOM ============ -->
+<div class="cursor" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+
+<!-- ============ LOADING SCREEN NARRADO ============ -->
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <div class="loader__brand">Versión Pro · S01E01</div>
+  <div class="loader__msg" id="loaderMsg">Booting experience</div>
+  <div class="loader__bar"></div>
+  <div class="loader__pct" id="loaderPct">000%</div>
+</div>
+
+<!-- ============ TOP BAR + PROGRESS ============ -->
+<div class="progress-bar" id="progressBar"></div>
+<header class="topbar">
+  <div class="topbar__brand">
+    <span class="topbar__brand-mark"></span>
+    <span>Versión Pro</span>
+  </div>
+  <div class="topbar__count">
+    <span>Defensa EV2 · Inbound III · DuocUC</span>
+    <strong id="counterTop">01 / 10</strong>
+  </div>
+</header>
+
+<!-- ============ DOT NAV ============ -->
+<nav class="dot-nav" aria-label="Indice de secciones">
+  <button data-target="cover" data-label="01 · Portada"></button>
+  <button data-target="negocio" data-label="02 · Negocio"></button>
+  <button data-target="necesidad" data-label="03 · Necesidad"></button>
+  <button data-target="publico" data-label="04 · Publico"></button>
+  <button data-target="estructura" data-label="05 · Estructura"></button>
+  <button data-target="tecnica" data-label="06 · Tecnica"></button>
+  <button data-target="guion" data-label="07 · Guion"></button>
+  <button data-target="canales" data-label="08 · Canales"></button>
+  <button data-target="resultados" data-label="09 · Resultados"></button>
+  <button data-target="cierre" data-label="10 · Cierre"></button>
+</nav>
+
+<!-- ============ KEYBOARD HELP ============ -->
+<div class="kb-help">
+  <span><kbd>F</kbd>fullscreen</span>
+  <span><kbd>↓</kbd><kbd>↑</kbd>navegar</span>
+</div>
+
+<main>
+
+  <!-- ====================== 01 · COVER ====================== -->
+  <section id="cover" aria-label="Portada">
+    <div class="section-num">01 / 10</div>
+
+    <div class="cover__grid">
+      <div>
+        <div class="eyebrow reveal">Capitulo Piloto · S01E01 · Claude Code</div>
+
+        <h1 class="cover__title reveal delay-1">
+          <span>Versión</span><br />
+          <em>Pro.</em>
+        </h1>
+
+        <p class="cover__tagline reveal delay-2">
+          Herramientas digitales que <span>tus contactos aun no usan</span>.
+          Sin hype, sin clickbait — solo lo que funciona.
+        </p>
+
+        <dl class="cover__meta reveal delay-3">
+          <div>
+            <dt>Asignatura</dt>
+            <dd>Inbound Marketing III · MKA1215</dd>
+          </div>
+          <div>
+            <dt>Evaluacion</dt>
+            <dd>EV 2 · 30 %</dd>
+          </div>
+          <div>
+            <dt>Fecha</dt>
+            <dd>07 / 05 / 2026</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="team reveal delay-4">
+        <!-- TODO EQUIPO: reemplazar este SVG por una <img src="..." /> con la foto real del trio.
+             Sugerencia: subir a github.com/<usuario>/podcast-assets y usar:
+             https://raw.githubusercontent.com/<usuario>/podcast-assets/main/equipo.jpg
+             Mientras, esta composicion 3-avatares cumple como placeholder elegante. -->
+        <div class="team__photos" aria-label="Equipo">
+          <div class="team__avatar" title="Alejandro Garcia">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4">
+              <circle cx="12" cy="8" r="3.5"/>
+              <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>
+            </svg>
+          </div>
+          <div class="team__avatar" title="Andrea Flores">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.5">
+              <circle cx="12" cy="8" r="3.5"/>
+              <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>
+            </svg>
+          </div>
+          <div class="team__avatar" title="Jelanny Vera">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4">
+              <circle cx="12" cy="8" r="3.5"/>
+              <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="team__names">
+          <span class="team__role">Equipo · 3 voces</span>
+          <span>Alejandro Garcia</span>
+          <span>Andrea Flores</span>
+          <span>Jelanny Vera</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover__scroll">
+      <span>Scroll para descubrir</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </div>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Claude Code</span><span class="dot">·</span>
+        <span>Cursor</span><span class="dot">·</span>
+        <span>NotebookLM</span><span class="dot">·</span>
+        <span>Cline</span><span class="dot">·</span>
+        <span>Perplexity</span><span class="dot">·</span>
+        <span>v0</span><span class="dot">·</span>
+        <span>Suno</span><span class="dot">·</span>
+        <span>Gamma</span><span class="dot">·</span>
+        <span>Granola</span><span class="dot">·</span>
+        <span>ElevenLabs</span><span class="dot">·</span>
+        <!-- duplicate for infinite loop -->
+        <span>Claude Code</span><span class="dot">·</span>
+        <span>Cursor</span><span class="dot">·</span>
+        <span>NotebookLM</span><span class="dot">·</span>
+        <span>Cline</span><span class="dot">·</span>
+        <span>Perplexity</span><span class="dot">·</span>
+        <span>v0</span><span class="dot">·</span>
+        <span>Suno</span><span class="dot">·</span>
+        <span>Gamma</span><span class="dot">·</span>
+        <span>Granola</span><span class="dot">·</span>
+        <span>ElevenLabs</span><span class="dot">·</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====================== 02 · NEGOCIO ====================== -->
+  <section id="negocio" aria-label="Negocio">
+    <div class="section-num">02 / 10</div>
+
+    <div class="section-title">
+      <div class="eyebrow reveal">02 · Negocio</div>
+      <h2 class="reveal delay-1">No es un negocio<br /><em>desde el dia 1.</em></h2>
+      <p class="reveal delay-2" style="max-width:720px; margin-top:18px;">
+        Marca de contenido educativo con vocacion de medio: parte como podcast independiente y, en madurez,
+        escala a un ecosistema multi-formato. Ruta de monetizacion progresiva en 4 fases.
+      </p>
+    </div>
+
+    <div class="phases">
+      <article class="phase-card reveal delay-1">
+        <div class="phase-card__num">00</div>
+        <div class="phase-card__when">Mes 0 — 3 · Validacion</div>
+        <h3>Audiencia, calidad, consistencia.</h3>
+        <p>$0 ingresos. Inversion inicial ~$190.000 CLP equipo + ~$30.000/mes en SaaS.</p>
+      </article>
+
+      <article class="phase-card reveal delay-2">
+        <div class="phase-card__num">01</div>
+        <div class="phase-card__when">Mes 3 — 6 · Soporte directo</div>
+        <h3>Comunidad fiel.</h3>
+        <p>Cafecito · Patreon · Spotify Subs + afiliados (Notion, Cursor, Claude Pro, Descript).</p>
+      </article>
+
+      <article class="phase-card reveal delay-3">
+        <div class="phase-card__num">02</div>
+        <div class="phase-card__when">Mes 6 — 12 · Patrocinios</div>
+        <h3>Audiencia ≥1.000 oyentes / episodio.</h3>
+        <p>Marcas SaaS LATAM: Truora, Defontana, Buk, Toteat, MercadoLibre Ads.</p>
+      </article>
+
+      <article class="phase-card reveal delay-4">
+        <div class="phase-card__num">03</div>
+        <div class="phase-card__when">Mes 12+ · Producto propio</div>
+        <h3>Autoridad consolidada.</h3>
+        <p>Curso/cohorte sobre stack productivo IA · formacion B2B · eventos.</p>
+      </article>
+    </div>
+
+    <div class="business-pill reveal delay-5">
+      <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="3"/></svg>
+      Solo 4,8 % de podcasters en español viven de su contenido — primero autoridad, despues ingresos.
+    </div>
+  </section>
+
+
+  <!-- ====================== 03 · NECESIDAD ====================== -->
+  <section id="necesidad" aria-label="Necesidad">
+    <div class="section-num">03 / 10</div>
+
+    <div class="eyebrow reveal" style="max-width:1680px; width:100%; margin: 0 auto 32px;">03 · Necesidad</div>
+
+    <div class="necesidad__hero">
+      <div class="reveal delay-1">
+        <div class="big-number">92<sup>%</sup></div>
+        <div class="necesidad__source">Fuente: Tec de Monterrey · 30K+ alumnos · 2025</div>
+      </div>
+
+      <div class="necesidad__copy reveal delay-2">
+        <h2>Universitarios <em>LATAM</em> que usan IA.</h2>
+        <p>Pero la mayoria <strong style="color: var(--accent);">se quedo en ChatGPT, Gemini o Meta AI.</strong></p>
+        <p>El mundo real de la productividad con IA es mucho mas amplio.
+           Decenas de herramientas que ya estan transformando como se programa, estudia y crea —
+           pero la conversacion masiva las ignora.</p>
+
+        <div class="tools-row" aria-label="Herramientas que la mayoria desconoce">
+          <span class="tool-chip hot">Claude Code</span>
+          <span class="tool-chip">Cursor</span>
+          <span class="tool-chip">Cline</span>
+          <span class="tool-chip">Perplexity</span>
+          <span class="tool-chip">NotebookLM</span>
+          <span class="tool-chip">ElevenLabs</span>
+          <span class="tool-chip">Suno</span>
+          <span class="tool-chip">Gamma</span>
+          <span class="tool-chip">v0</span>
+          <span class="tool-chip">Granola</span>
+          <span class="tool-chip">Otter</span>
+          <span class="tool-chip">Descript</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====================== 04 · PUBLICO ====================== -->
+  <section id="publico" aria-label="Publico objetivo">
+    <div class="section-num">04 / 10</div>
+
+    <div class="publico__intro">
+      <div>
+        <div class="eyebrow reveal">04 · Publico objetivo</div>
+        <h2 class="reveal delay-1">5 personas, <em>1 promesa.</em></h2>
+        <p class="reveal delay-2" style="margin-top:16px; max-width:560px;">
+          18-35 años · Chile + LATAM hispano · usuario digitalizado, conoce ChatGPT, NO power user.
+          Curioso, productivo, esceptico al hype pero abierto a probar.
+        </p>
+      </div>
+
+      <div class="publico__stats reveal delay-3">
+        <div class="publico__stat"><strong class="violet">584M</strong><span>Oyentes podcast 2025</span></div>
+        <div class="publico__stat"><strong class="accent">138M</strong><span>Spotify LATAM</span></div>
+        <div class="publico__stat"><strong>117<sup style="font-size:0.4em">min</sup></strong><span>Escucha diaria LATAM</span></div>
+        <div class="publico__stat"><strong>25<sup style="font-size:0.5em">%</sup></strong><span>Penetracion 16-34</span></div>
+      </div>
+    </div>
+
+    <div class="persona-grid">
+      <article class="persona reveal delay-1">
+        <div class="persona__icon">🎓</div>
+        <div class="persona__name">Camila</div>
+        <div class="persona__role">21 · estudiante apurada · Santiago</div>
+        <div class="persona__pain">Certamenes encima, ChatGPT alucina datos. Necesita resumenes confiables ya.</div>
+        <div class="persona__discover">Aun no conoce: NotebookLM · Perplexity con citas · Claude Projects.</div>
+      </article>
+
+      <article class="persona reveal delay-2">
+        <div class="persona__icon">💻</div>
+        <div class="persona__name">Matias</div>
+        <div class="persona__role">24 · dev jr · Concepcion</div>
+        <div class="persona__pain">Code reviews lentos, deuda tecnica, programar tedioso. Quiere acelerar.</div>
+        <div class="persona__discover">Aun no conoce: Claude Code en CLI · Cursor · Cline · agentes con tools.</div>
+      </article>
+
+      <article class="persona reveal delay-3">
+        <div class="persona__icon">🎨</div>
+        <div class="persona__name">Fernanda</div>
+        <div class="persona__role">28 · UX/UI freelance · Valparaiso</div>
+        <div class="persona__pain">Prototipos rapidos sin pagar Midjourney + Figma + Framer.</div>
+        <div class="persona__discover">Aun no conoce: v0 · Krea · Galileo AI · Ideogram · Suno.</div>
+      </article>
+
+      <article class="persona reveal delay-4">
+        <div class="persona__icon">🚀</div>
+        <div class="persona__name">Joaquin</div>
+        <div class="persona__role">32 · founder SaaS · LATAM</div>
+        <div class="persona__pain">Hace de todo (mkt, codigo, finanzas) con tiempo cero. Necesita automatizar.</div>
+        <div class="persona__discover">Aun no conoce: Lindy · n8n+IA · Gamma · Granola · ElevenLabs.</div>
+      </article>
+
+      <article class="persona reveal delay-5">
+        <div class="persona__icon">📚</div>
+        <div class="persona__name">Antonia</div>
+        <div class="persona__role">35 · profesora EdTech · La Serena</div>
+        <div class="persona__pain">Material didactico interactivo. Ve la IA como "trampa estudiantil".</div>
+        <div class="persona__discover">Aun no conoce: Magic School AI · Claude p/ curriculum · NotebookLM.</div>
+      </article>
+    </div>
+  </section>
+
+
+  <!-- ====================== 05 · ESTRUCTURA ====================== -->
+  <section id="estructura" aria-label="Estructura del podcast">
+    <div class="section-num">05 / 10</div>
+
+    <div class="section-title">
+      <div class="eyebrow reveal">05 · Estructura del podcast</div>
+      <h2 class="reveal delay-1">Conversacional<br /><em>con moderador rotativo.</em></h2>
+    </div>
+
+    <div class="estructura__layout">
+      <aside class="formato-card reveal delay-2">
+        <h3>Formato</h3>
+        <p>Tres co-anfitriones recurrentes con escaleta laxa pero roles definidos.
+           El moderador cambia cada capitulo — los otros dos aportan opinion y experiencia.</p>
+        <div class="formato-stats">
+          <div><strong>30 min</strong><span>Duracion</span></div>
+          <div><strong>JUE</strong><span>Frecuencia</span></div>
+          <div><strong>12 EP</strong><span>Temporada</span></div>
+        </div>
+
+        <h3 style="margin-top:28px;">Roles del trio</h3>
+        <ul style="list-style:none; font-family: var(--display); font-size:0.9rem; color:var(--cream);">
+          <li style="padding: 8px 0; border-bottom: 1px solid var(--line);"><strong style="color:var(--accent);">·</strong> Moderador (rota)</li>
+          <li style="padding: 8px 0; border-bottom: 1px solid var(--line);"><strong style="color:var(--accent);">·</strong> El que pregunta lo del oyente</li>
+          <li style="padding: 8px 0;"><strong style="color:var(--accent);">·</strong> El de los casos concretos</li>
+        </ul>
+      </aside>
+
+      <div>
+        <h3 class="reveal delay-3" style="margin-bottom:12px;">Anatomia del episodio piloto · 30 min</h3>
+        <ul class="timeline-list">
+          <li class="reveal delay-1"><span class="min">0:00 — 0:45</span><div class="seg"><strong>Cold open</strong><p>Frase gancho sin cortina previa.</p></div></li>
+          <li class="reveal delay-2"><span class="min">0:45 — 1:15</span><div class="seg"><strong>Cortina + intro</strong><p>Musica corta ≤8s, nombre, tagline.</p></div></li>
+          <li class="reveal delay-3"><span class="min">1:15 — 3:30</span><div class="seg"><strong>Presentacion + promesa</strong><p>Saludan, anuncian la herramienta, qué se llevara el oyente.</p></div></li>
+          <li class="reveal delay-4"><span class="min">3:30 — 13:30</span><div class="seg"><strong>Bloque 1 — Claude Code en profundidad</strong><p>Que es, para quien, demo conceptual, peros honestos.</p></div></li>
+          <li class="reveal delay-5"><span class="min">13:30 — 14:30</span><div class="seg"><strong>Tip rapido de la semana</strong><p>NotebookLM para estudiantes.</p></div></li>
+          <li class="reveal delay-1"><span class="min">14:30 — 23:30</span><div class="seg"><strong>Bloque 2 — Cline + Cursor</strong><p>Comparativa: cuando brilla cada una.</p></div></li>
+          <li class="reveal delay-2"><span class="min">23:30 — 27:30</span><div class="seg"><strong>Recap + CTA</strong><p>Resumen, links, proximo episodio.</p></div></li>
+          <li class="reveal delay-3"><span class="min">27:30 — 28:30</span><div class="seg"><strong>Outro</strong><p>Cortina final con creditos.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====================== 06 · TECNICA ====================== -->
+  <section id="tecnica" aria-label="Elementos tecnicos">
+    <div class="section-num">06 / 10</div>
+
+    <div class="section-title">
+      <div class="eyebrow reveal">06 · Elementos tecnicos</div>
+      <h2 class="reveal delay-1">MVP audio-only<br /><em>$189.000 CLP.</em></h2>
+    </div>
+
+    <div class="tecnica__grid">
+      <div>
+        <h3 class="reveal delay-1" style="margin-bottom: 8px;">Setup hardware</h3>
+        <ul class="equipo-list">
+          <li class="reveal delay-1"><span class="num">01</span><span class="item">Microfono Fifine K669 USB</span><span class="qty">×3 condensador</span><span class="price">$90.000</span></li>
+          <li class="reveal delay-2"><span class="num">02</span><span class="item">Hub USB alimentado 4 puertos</span><span class="qty">×1</span><span class="price">$15.000</span></li>
+          <li class="reveal delay-3"><span class="num">03</span><span class="item">Audifonos cerrados (HyperX)</span><span class="qty">×3 monitoreo</span><span class="price">$45.000</span></li>
+          <li class="reveal delay-4"><span class="num">04</span><span class="item">Filtro pop espuma</span><span class="qty">×3</span><span class="price">$9.000</span></li>
+          <li class="reveal delay-5"><span class="num">05</span><span class="item">Brazo / tripode mesa</span><span class="qty">×3</span><span class="price">$30.000</span></li>
+        </ul>
+
+        <div class="budget-callout reveal delay-2">
+          <strong><span class="currency">CLP</span>$189.000</strong>
+          <span>Inversion inicial · setup audio-only completo</span>
+        </div>
+      </div>
+
+      <div class="software-stack">
+        <h3 class="reveal delay-2">Software · 100% gratis</h3>
+        <div class="software-grid">
+          <div class="sw-pill reveal delay-1">
+            <strong>Audacity</strong>
+            <span>Grabacion multipista local</span>
+            <span class="free">free</span>
+          </div>
+          <div class="sw-pill reveal delay-2">
+            <strong>Adobe Podcast</strong>
+            <span>Enhance Speech v2 · limpieza IA</span>
+            <span class="free">free</span>
+          </div>
+          <div class="sw-pill reveal delay-3">
+            <strong>OBS Studio</strong>
+            <span>Streaming + escenas + greenscreen</span>
+            <span class="free">free</span>
+          </div>
+          <div class="sw-pill reveal delay-4">
+            <strong>DaVinci Resolve</strong>
+            <span>Edicion video opcional</span>
+            <span class="free">free</span>
+          </div>
+          <div class="sw-pill reveal delay-5">
+            <strong>NVIDIA Broadcast</strong>
+            <span>Cancelacion ruido en vivo</span>
+            <span class="free">free</span>
+          </div>
+          <div class="sw-pill reveal delay-1">
+            <strong>Riverside.fm</strong>
+            <span>Backup remoto · free tier</span>
+            <span class="free">free</span>
+          </div>
+        </div>
+
+        <div class="business-pill reveal delay-3" style="margin-top: 28px;">
+          <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="3"/></svg>
+          Workflow: Audacity → Adobe Enhance → -16 LUFS → MP3 192 kbps → Spotify + YouTube
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====================== 07 · GUION ====================== -->
+  <section id="guion" aria-label="Guion piloto">
+    <div class="section-num">07 / 10</div>
+
+    <div class="section-title">
+      <div class="eyebrow reveal">07 · Guion piloto · S01E01</div>
+      <h2 class="guion__title reveal delay-1">El editor que <em>se escribe solo.</em></h2>
+    </div>
+
+    <div class="guion-grid">
+      <aside>
+        <div class="cold-open reveal delay-1">
+          <div class="cold-open__tag">Cold open · 0:00 — 0:45</div>
+          <p><span class="speaker">Alejandro</span>¿Que pasaria si te dijera que existe un editor de codigo que se escribe solo?</p>
+          <p><span class="speaker">Andrea</span>…que no se llama Cursor.</p>
+          <p><span class="speaker">Jelanny</span>…que no es Copilot.</p>
+          <p><span class="speaker">Alejandro</span>Y que casi nadie en Chile lo esta usando todavia.</p>
+        </div>
+      </aside>
+
+      <ol class="moment-list">
+        <li class="reveal delay-1">
+          <div>
+            <h3>¿Que es Claude Code?</h3>
+            <p>CLI de Anthropic que ejecuta a Claude como agente dentro de tu carpeta. Lee, planea, escribe codigo y muestra el diff antes de aplicar.</p>
+          </div>
+        </li>
+        <li class="reveal delay-2">
+          <div>
+            <h3>¿Por que nadie habla?</h3>
+            <p>UI de terminal · marketing 90% en ingles · barrera percibida (Claude Pro $20 USD). Pero ahorra horas reales de Stack Overflow.</p>
+          </div>
+        </li>
+        <li class="reveal delay-3">
+          <div>
+            <h3>3 cosas que hizo bien</h3>
+            <p>Resolvio un issue de GitHub completo en 18 min · refactorizo un modulo de 600 lineas · documento una API entera en 8 min.</p>
+          </div>
+        </li>
+        <li class="reveal delay-4">
+          <div>
+            <h3>Lo malo / cuando NO usarlo</h3>
+            <p>Costoso para uso intensivo · necesita repo ordenado · a veces "limpia" lo que no le pediste. Regla: revisar siempre el diff.</p>
+          </div>
+        </li>
+        <li class="reveal delay-5">
+          <div>
+            <h3>Tip + alternativas</h3>
+            <p>Tip semana: NotebookLM transforma PDFs en podcasts. Alternativas: Cline (open source) · Cursor (editor con IA). Stack: los tres juntos.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+
+  <!-- ====================== 08 · CANALES ====================== -->
+  <section id="canales" aria-label="Canales de comunicacion">
+    <div class="section-num">08 / 10</div>
+
+    <div class="section-title">
+      <div class="eyebrow reveal">08 · Canales de comunicacion</div>
+      <h2 class="reveal delay-1">Multiplataforma <em>desde el dia 1.</em></h2>
+    </div>
+
+    <div class="canales-grid">
+      <article class="canal-card reveal delay-1">
+        <svg class="canal-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7.5 14c2.5-1 6.5-1 9 0M7 11c3-1.2 7-1.2 10 0M7.5 8c3.5-1 7.5-1 11 0"/></svg>
+        <h3>Spotify Podcasters</h3>
+        <span class="role">Host principal · RSS</span>
+        <p>Distribuye automatico a Apple, Amazon Music, iHeart.</p>
+        <span class="cost">Gratis</span>
+      </article>
+
+      <article class="canal-card reveal delay-2">
+        <svg class="canal-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 3 0 1 1 6 0c0 2-3 2-3 5"/><circle cx="12" cy="17.5" r="0.5" fill="currentColor"/></svg>
+        <h3>Apple Podcasts</h3>
+        <span class="role">Distribucion vía RSS</span>
+        <p>Registrar show en Podcasts Connect. Reseñas suben en algoritmo.</p>
+        <span class="cost">Gratis</span>
+      </article>
+
+      <article class="canal-card reveal delay-3">
+        <svg class="canal-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>
+        <h3>YouTube</h3>
+        <span class="role">Video-podcast independiente</span>
+        <p>Segunda fuente de trafico. Categoria Podcast disponible.</p>
+        <span class="cost">Gratis</span>
+      </article>
+
+      <article class="canal-card reveal delay-4">
+        <svg class="canal-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
+        <h3>Instagram</h3>
+        <span class="role">Reels + Carrusel stack</span>
+        <p>Clips 30-60s con subtitulos. Carrusel del stack del episodio.</p>
+        <span class="cost">Gratis</span>
+      </article>
+
+      <article class="canal-card reveal delay-1">
+        <svg class="canal-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4H5v16h4V4zM5 8h14M19 4h-4v16h4V4z"/></svg>
+        <h3>TikTok</h3>
+        <span class="role">Vertical + trending sounds</span>
+        <p>Mismo material adaptado a vertical. Algoritmo descubrimiento.</p>
+        <span class="cost">Gratis</span>
+      </article>
+
+      <article class="canal-card reveal delay-2">
+        <svg class="canal-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4L4 20"/></svg>
+        <h3>X / Twitter</h3>
+        <span class="role">Hilos + clips 1 min</span>
+        <p>Hilo desglosando puntos clave + clip + link al episodio.</p>
+        <span class="cost">Gratis</span>
+      </article>
+
+      <article class="canal-card reveal delay-3">
+        <svg class="canal-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6M8 8.5v.01M12 17v-6M16 17v-3.5a2.5 2.5 0 0 0-5 0"/></svg>
+        <h3>LinkedIn</h3>
+        <span class="role">Resumen profesional</span>
+        <p>Carrusel + reflexion para audiencia B2B / profesional.</p>
+        <span class="cost">Gratis</span>
+      </article>
+
+      <article class="canal-card reveal delay-4">
+        <svg class="canal-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 8l9 6 9-6"/></svg>
+        <h3>Newsletter</h3>
+        <span class="role">Substack / Beehiiv</span>
+        <p>Notas expandidas + 3 herramientas extra que no entraron.</p>
+        <span class="cost">Gratis hasta 1K-2.5K subs</span>
+      </article>
+    </div>
+
+    <div class="derivado-strip reveal delay-5">
+      <h3>Reutilizacion por episodio</h3>
+      <span><strong>1</strong> video YouTube</span>
+      <span><strong>3-5</strong> clips verticales</span>
+      <span><strong>1</strong> hilo X/Twitter</span>
+      <span><strong>1</strong> carrusel IG/LinkedIn</span>
+      <span><strong>1</strong> entrada newsletter</span>
+      <span><strong>1</strong> pagina web SEO</span>
+    </div>
+  </section>
+
+
+  <!-- ====================== 09 · RESULTADOS ====================== -->
+  <section id="resultados" aria-label="Resultados esperados">
+    <div class="section-num">09 / 10</div>
+
+    <div class="section-title">
+      <div class="eyebrow reveal">09 · Resultados esperados</div>
+      <h2 class="reveal delay-1">Top 25% mes 6.<br /><em>Top 10% mes 12.</em></h2>
+    </div>
+
+    <table class="kpi-table reveal delay-2">
+      <thead>
+        <tr>
+          <th>KPI</th>
+          <th>Mes 1</th>
+          <th>Mes 3</th>
+          <th>Mes 6</th>
+          <th>Mes 12</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Descargas / episodio</td><td>30 — 100</td><td>100 — 300</td><td>300 — 800</td><td class="peak">800 — 2.500</td></tr>
+        <tr><td>% escuchado promedio</td><td>≥50%</td><td>≥55%</td><td>≥60%</td><td class="peak">≥65%</td></tr>
+        <tr><td>Suscriptores YouTube</td><td>50</td><td>250</td><td>800</td><td class="peak">2.500</td></tr>
+        <tr><td>Seguidores Spotify</td><td>30</td><td>120</td><td>400</td><td class="peak">1.500</td></tr>
+        <tr><td>Reseñas Apple Podcasts</td><td>5</td><td>25</td><td>80</td><td class="peak">250</td></tr>
+        <tr><td>Suscriptores newsletter</td><td>50</td><td>200</td><td>800</td><td class="peak">2.500</td></tr>
+      </tbody>
+    </table>
+
+    <div style="font-family: var(--display); font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); margin-top: 36px; max-width:1680px; width:100%; margin-left:auto; margin-right:auto;">
+      Benchmark Buzzsprout 2026 — descargas en 7 dias post-publicacion
+    </div>
+    <div class="benchmark-strip">
+      <div class="bench reveal delay-1"><strong>28+</strong><span>Top 50%</span></div>
+      <div class="bench reveal delay-2"><strong>104-120</strong><span>Top 25%</span></div>
+      <div class="bench highlight reveal delay-3"><strong>428+</strong><span>Top 10%</span></div>
+      <div class="bench reveal delay-4"><strong>1.050+</strong><span>Top 5%</span></div>
+      <div class="bench reveal delay-5"><strong>5.000</strong><span>Top 1%</span></div>
+    </div>
+  </section>
+
+
+  <!-- ====================== 10 · CIERRE ====================== -->
+  <section id="cierre" aria-label="Cierre y Q&amp;A">
+    <div class="section-num">10 / 10</div>
+
+    <div class="cierre__small reveal">10 · Cierre · Q &amp; A</div>
+
+    <div class="cierre__quote reveal delay-1">
+      <em>"Cada semana,</em> tres voces explican una <strong>herramienta digital</strong> que potencia tu vida y que <em>tus contactos todavia no usan.</em>"
+    </div>
+
+    <div class="cierre__team reveal delay-2">
+      <div class="cierre__team-names">
+        Alejandro Garcia <span>·</span> Andrea Flores <span>·</span> Jelanny Vera
+      </div>
+      <div class="cierre__contact">
+        <div>Asignatura<strong>Inbound Marketing III</strong></div>
+        <div>Profesor<strong>DuocUC · 2026</strong></div>
+        <div>Equipo<strong>Alejandro · Andrea · Jelanny</strong></div>
+      </div>
+    </div>
+
+    <div class="cierre__qa reveal delay-3">
+      Q&amp;A.
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ GSAP via CDN (suaves micro-interacciones extra) ============ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<script>
+/* ==================== LOADING SCREEN ==================== */
+const loaderMessages = [
+  "Booting experience",
+  "Compiling stack...",
+  "Loading hidden tools...",
+  "Ready"
+];
+const loader = document.getElementById('loader');
+const loaderMsg = document.getElementById('loaderMsg');
+const loaderPct = document.getElementById('loaderPct');
+let msgIdx = 0;
+const msgInterval = setInterval(() => {
+  msgIdx = (msgIdx + 1) % loaderMessages.length;
+  loaderMsg.textContent = loaderMessages[msgIdx];
+}, 700);
+
+let pct = 0;
+const pctInterval = setInterval(() => {
+  pct = Math.min(100, pct + Math.random() * 12);
+  loaderPct.textContent = String(Math.floor(pct)).padStart(3, '0') + '%';
+  if (pct >= 100) clearInterval(pctInterval);
+}, 130);
+
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    clearInterval(msgInterval);
+    clearInterval(pctInterval);
+    loaderMsg.textContent = 'Ready';
+    loaderPct.textContent = '100%';
+    setTimeout(() => loader.classList.add('done'), 350);
+  }, 2400);
+});
+
+/* ==================== CURSOR CUSTOM ==================== */
+const cursor = document.querySelector('.cursor');
+const dot = document.querySelector('.cursor-dot');
+let mx = window.innerWidth/2, my = window.innerHeight/2;
+let cx = mx, cy = my;
+window.addEventListener('mousemove', (e) => {
+  mx = e.clientX; my = e.clientY;
+  dot.style.left = mx + 'px';
+  dot.style.top = my + 'px';
+});
+function loop() {
+  cx += (mx - cx) * 0.18;
+  cy += (my - cy) * 0.18;
+  cursor.style.left = cx + 'px';
+  cursor.style.top = cy + 'px';
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+document.querySelectorAll('a, button, .phase-card, .canal-card, .persona, .tool-chip, .sw-pill, .team__avatar, .bench, .dot-nav button')
+  .forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+
+/* ==================== PROGRESS BAR ==================== */
+const progressBar = document.getElementById('progressBar');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const scrolled = h.scrollTop / (h.scrollHeight - h.clientHeight);
+  progressBar.style.width = (scrolled * 100) + '%';
+});
+
+/* ==================== DOT NAV + COUNTER ==================== */
+const sections = document.querySelectorAll('main section');
+const dotButtons = document.querySelectorAll('.dot-nav button');
+const counter = document.getElementById('counterTop');
+
+dotButtons.forEach((btn, i) => {
+  btn.addEventListener('click', () => {
+    document.getElementById(btn.dataset.target).scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      const idx = Array.from(sections).findIndex(s => s.id === id);
+      dotButtons.forEach(b => b.classList.toggle('active', b.dataset.target === id));
+      if (counter) counter.textContent = String(idx + 1).padStart(2,'0') + ' / 10';
+    }
+  });
+}, { threshold: 0.5 });
+sections.forEach(s => navObserver.observe(s));
+
+/* ==================== REVEAL ON SCROLL ==================== */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      revealObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.18, rootMargin: '0px 0px -10% 0px' });
+revealEls.forEach(el => revealObs.observe(el));
+
+/* ==================== KEYBOARD NAV ==================== */
+document.addEventListener('keydown', (e) => {
+  const current = Array.from(sections).find(s => {
+    const r = s.getBoundingClientRect();
+    return r.top < window.innerHeight/2 && r.bottom > window.innerHeight/2;
+  });
+  if (!current) return;
+  const idx = Array.from(sections).indexOf(current);
+
+  if (e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') {
+    e.preventDefault();
+    if (idx < sections.length - 1) sections[idx+1].scrollIntoView({ behavior:'smooth' });
+  } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+    e.preventDefault();
+    if (idx > 0) sections[idx-1].scrollIntoView({ behavior:'smooth' });
+  } else if (e.key.toLowerCase() === 'f') {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.();
+    } else {
+      document.exitFullscreen?.();
+    }
+  } else if (e.key === 'Home') {
+    e.preventDefault();
+    sections[0].scrollIntoView({ behavior:'smooth' });
+  } else if (e.key === 'End') {
+    e.preventDefault();
+    sections[sections.length-1].scrollIntoView({ behavior:'smooth' });
+  }
+});
+
+/* ==================== GSAP small enhancement ==================== */
+if (window.gsap) {
+  gsap.from('.cover__title', {
+    opacity: 0,
+    y: 60,
+    duration: 1.4,
+    ease: 'power3.out',
+    delay: 2.6
+  });
+}
+</script>
+
+</body>
+</html>
